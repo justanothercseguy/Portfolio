@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adhya Jain | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== MAIN CONTENT ===== -->
+  <div id="main">
+    <!-- Main Navigation Bar -->
+    <header id="mainNav">
+      <nav class="container">
+        <a href="#hero" class="nav-brand">Adhya Jain</a>
+        <div class="nav-links">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <canvas id="meshCanvas"></canvas>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="container">
+      <h1>Hi, I’m <span class="highlight rotating-text">Adhya Jain</span></h1>
+      <p class="subtitle">Crafting Seamless Interfaces With A Designer’s Eye</p>
+      
+      <!-- Removed Scroll Down Indicator - Navigation bar will handle it -->
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container">
+      <h2>My Skills</h2>
+      <div id="skillGraph"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="assets/proj1.png" alt="Project 1" />
+          <a href="https://justanothercseguy.github.io/SIH.Final/" target="_blank">
+          <h3>Educational platform</h3>
+          <p>A gamified, multilingual educational platform designed for STEM subjects to help students from 6th-12th in better visulation and education enhancement. Originally targets the rural and remote areas</p>
+        </div>
+      </a>
+        <div class="project-card">
+          <img src="assets/proj2.png" alt="Project 2" />
+          <a href="https://mood-board-three.vercel.app/" target="_blank">
+          <h3>Mood board</h3>
+          <p>This is a fun little Express.js application that fetches data from a live API to recommend pastimes, with suggestions varying based on the number of users currently on the site. Perfect for when you're bored and want a new idea!</p>
+        </div>
+      </a>
+      </div>
+    </section>
+   
+        <section id="experience" class="container">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Front end Developer Intern</h3>
+          <p class="timeline-date-company">@raahi.online (College incubated) | July 2025</p>
+          <ul class="timeline-description">
+            <li>Assisted in front end development</li>
+            <li>Handled the social media team</li>
+            <li>Collaborated with the team of the startup and got a working experience</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <section id="about" class="container">
+      <div class="about-grid">
+        <img src="avatar1.png" alt="Adhya Jain">
+        <div class="profile-name">Adhya Jain</div>
+        <h2 class="about-me-heading">About Me</h2>
+        <p class="about-me-text">Hi, I’m Adhya — a 2nd-year student pursuing AI-ML. With a sharp eye for detail and a passion for coding, I enjoy crafting seamless, responsive interfaces that blend creativity with functionality. As a student, I’m constantly upskilling — strengthening my web development and design while exploring upcoming areas like Machine Learning. Versatile and curious, I love taking on challenges that help me grow both technically and creatively.</p>
+      </div>
+    </section>
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="container">
+      <h2>Get in Touch</h2>
+      <p class="subtitle mb-8">Have a project in mind or just want to chat? Feel free to reach out!</p>
+
+      <div class="contact-links-grid">
+        <a href="mailto: aadhyain1416@gmail.com" class="contact-link">
+          <i class="fas fa-envelope icon-large"></i>
+          <span>Email Me</span>
+        </a>
+        <a href="https://www.linkedin.com/in/adhya-jain-ba3049383/" target="_blank" class="contact-link">
+          <i class="fab fa-linkedin icon-large"></i>
+          <span>Connect on LinkedIn</span>
+        </a>
+      </div>
+
+      <div class="google-form-embed-wrapper">
+        <h3 class="form-heading">Send a Message via Google Form</h3>
+        <p class="form-instructions"></p>
+        <iframe src="https://forms.gle/9kHKHQHF5914APHc9" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Adhya Jain. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- LIBRARIES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,536 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    /* Increased vertical padding for more space between sections */
+    padding: 10rem 0; /* Increased significantly from 7rem to 10rem */
+    text-align: center; /* Center content within containers by default */
+}
+
+h1, h2 {
+    font-weight: 800;
+    /* Increased bottom margin for headings */
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+/* ===== MAIN CONTENT ===== */
+#main {
+    margin-top: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out; /* Smooth transition for main content reveal */
+}
+
+/* ===== NAVIGATION BAR ===== */
+#mainNav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: transparent; /* Initially transparent */
+    padding: 1.5rem 0; /* Increased vertical padding for the entire nav bar */
+    z-index: 100; /* Ensure it's above other content */
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: none; /* Initially no shadow */
+}
+
+#mainNav.scrolled {
+    background-color: rgba(0, 0, 0, 0.8); /* Dark background on scroll */
+    box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3); /* Neon glow shadow */
+}
+
+#mainNav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem; /* Added horizontal padding to push content from edges */
+}
+
+.nav-brand {
+    font-family: 'Silkscreen', cursive;
+    font-size: 1.5rem;
+    color: #00ffff; /* Neon brand color */
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex; /* Make links flex items */
+    gap: 2.5rem; /* Increased space between nav links */
+}
+
+.nav-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: #00ffff; /* Neon underline */
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00ffff; /* Neon on hover */
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* ===== PARTICLE CANVAS ===== */
+#meshCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+/* ===== HERO ===== */
+#hero {
+    text-align: center;
+    /* Make hero section full height of the viewport */
+    height: 100vh;
+    /* Use flexbox to vertically center content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0; /* Remove fixed padding, flexbox will handle centering */
+    position: relative; /* Needed for positioning the scroll indicator */
+    /* ENHANCEMENT: Hero section to stand out more */
+    background: rgba(0, 0, 0, 0.4); /* More noticeable dark overlay */
+    box-shadow: 0 0 80px rgba(0, 255, 255, 0.6); /* Stronger neon glow around the hero */
+    border-radius: 16px; /* Subtle rounded corners for the hero section itself */
+    margin: 0 auto; /* Center the hero slightly if it has a background/border */
+    max-width: 100%; /* Ensure it doesn't get too narrow */
+}
+
+#hero h1 {
+    font-size: 3.5rem; /* Slightly larger heading */
+    font-weight: 800;
+    margin-bottom: 2.5rem; /* Increased margin below H1 for more space */
+}
+
+#hero .highlight {
+    color: #00ffff; /* Neon cyan highlight */
+    cursor: pointer;
+}
+
+#hero .subtitle {
+    /* Adjusted margins for better spacing within the flex container */
+    margin-top: 2rem; /* Adjusted for flex context */
+    margin-bottom: 4rem; /* Increased margin below subtitle for more space */
+    font-size: 1.3rem; /* Slightly larger subtitle */
+    color: #ccc;
+    font-family: 'Silkscreen', cursive; /* Applied Silkscreen font for subtitle */
+}
+
+.rotating-text {
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+/* ===== BUTTONS (General, not hero specific) ===== */
+.btn {
+    display: inline-block;
+    padding: .8rem 1.8rem;
+    border-radius: 8px;
+    background: #6499E9; /* Blue primary button */
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+    cursor: pointer;
+    border: none; /* Ensure no default button border */
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 2px solid #6499E9; /* Border for secondary button */
+    color: #6499E9;
+}
+
+.btn:hover {
+    transform: scale(1.05); /* Subtle scale on hover */
+    box-shadow: 0 0 15px rgba(100, 153, 233, 0.6); /* Blue glow on hover */
+    background: #507cc7; /* Slightly darker blue on hover */
+}
+
+.btn.secondary:hover {
+    background: rgba(100, 153, 233, 0.1); /* Light blue background on hover */
+    box-shadow: 0 0 15px rgba(100, 153, 233, 0.6);
+}
+
+.btn.project-btn {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+}
+
+/* ===== Skill Web ===== */
+#skillGraph {
+    width: 100%;
+    height: 600px; /* Reduced height for better flow */
+    border-radius: 16px;
+    position: relative;
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    font-family: 'Silkscreen', sans-serif;
+    /* Increased top margin for skill graph */
+    margin-top: 3rem;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); /* Neon glow effect */
+}
+
+#skillGraph svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.node circle {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 1.5px;
+    filter: url(#glow); /* Applying glow filter */
+}
+
+.node text {
+    font: 12px 'Orbitron', sans-serif; /* Changed font to Orbitron */
+    fill: #eaeaea;
+    pointer-events: none;
+    user-select: none;
+}
+
+.link {
+    stroke: rgba(0, 255, 255, 0.45); /* Neon cyan link color */
+    stroke-width: 1.5px;
+}
+
+.link.highlight {
+    stroke: #00ffff; /* Brighter neon cyan on highlight */
+    stroke-width: 2.5px;
+}
+
+.node.highlight circle {
+    stroke: #00ffff;
+    stroke-width: 2px;
+}
+
+/* ===== PROJECTS ===== */
+#projects {
+    /* Adjusted padding-top for projects section */
+    padding-top: 3rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted minmax for slightly larger cards */
+    /* Increased gap for project cards */
+    gap: 3.5rem;
+    /* Increased top margin for projects grid */
+    margin-top: 3.5rem;
+}
+
+.project-card {
+    background: #1a1a1a; /* Darker background for cards */
+    padding: 2rem; /* Increased padding */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform .3s ease, box-shadow .3s ease;
+    color: #e0e0e0;
+    border: 1px solid #333; /* Subtle border */
+}
+
+.project-card:hover {
+    transform: translateY(-8px); /* More pronounced lift on hover */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    border-color: #00ffff; /* Neon border on hover */
+}
+
+.project-card img {
+    max-width: 100%;
+    height: 180px; /* Fixed height for images */
+    object-fit: cover; /* Ensures images cover area without distortion */
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #0070f3; /* Blue border for images */
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: #00ffff; /* Neon cyan heading */
+}
+
+.project-card p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== ABOUT ===== */
+#about {
+    /* Adjusted padding-top for about section */
+    padding-top: 3rem;
+}
+
+.about-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem; /* Increased padding inside about grid */
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(0, 0, 0, 0.4); /* Slightly transparent background */
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(100, 153, 233, 0.4); /* Subtle blue glow */
+    border: 1px solid #333;
+}
+
+.about-grid img {
+    width: 160px; /* Slightly larger avatar */
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #00ffff; /* Neon cyan border */
+    margin-bottom: 1rem;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5); /* Avatar glow */
+}
+
+.profile-info {
+    max-width: 700px;
+}
+
+.profile-name {
+    font-size: 1.4rem; /* Slightly larger name */
+    color: #00ffff; /* Neon cyan for name */
+    /* Increased bottom margin for profile name */
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.about-me-heading {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.about-me-text {
+    font-size: 1.05rem; /* Adjusted font size */
+    line-height: 1.7; /* Increased line height for readability */
+    color: #e0e0e0;
+    margin-top: 1rem;
+}
+
+/* ===== EXPERIENCE ===== */
+#experience {
+    /* Adjusted padding-top for experience section */
+    padding-top: 3rem; /* Increased from 15rem to 18rem for maximum space */
+}
+
+.timeline {
+    max-width: 800px;
+    /* Increased top margin for timeline */
+    margin: 3rem auto 0;
+    position: relative;
+    padding-left: 20px; /* Space for the timeline line */
+    text-align: left;
+}
+
+.timeline::before {
+    /* REMOVED: content, position, left, top, bottom, width, background-color, box-shadow */
+    display: none; /* Hide the line */
+}
+
+.timeline-item {
+    /* Increased bottom margin for timeline items */
+    margin-bottom: 4rem;
+    padding-left: 0; /* Removed padding-left as the line is gone */
+    position: relative;
+    background: #1a1a1a; /* Darker background, similar to project cards */
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); /* Subtle neon glow */
+    border: 1px solid #333; /* Subtle border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
+}
+
+.timeline-item:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4); /* Stronger glow on hover */
+    border-color: #00ffff; /* Neon border on hover */
+}
+
+
+.timeline-item::before {
+    /* REMOVED: content, position, left, top, width, height, background-color, border-radius, border, box-shadow, z-index */
+    display: none; /* Hide the marker */
+}
+
+.timeline-item h3 {
+    font-size: 1.6rem;
+    color: #00ffff; /* Neon heading for experience title */
+    margin-bottom: 0.5rem;
+}
+
+.timeline-date-company {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.timeline-description {
+    list-style: none;
+    padding-left: 1.2rem; /* Indent list items */
+    color: #e0e0e0;
+}
+
+.timeline-description li {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-description li::before {
+    content: '•';
+    position: absolute;
+    left: -1.2rem;
+    color: #6499E9; /* Blue bullet points */
+    font-weight: bold;
+}
+
+
+/* ===== CONTACT ===== */
+#contact {
+    /* Adjusted padding-top for contact section */
+    padding-top: 3rem;
+}
+
+.contact-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Increased gap for contact links */
+    gap: 2.5rem;
+    /* Adjusted margins for contact links grid */
+    margin-top: 3rem;
+    margin-bottom: 4rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #1a1a1a;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    border: 1px solid #333;
+}
+
+.contact-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    background: #222;
+    border-color: #00ffff;
+}
+
+.contact-link i {
+    margin-right: 1rem;
+    color: #00ffff;
+    font-size: 1.8rem; /* Icon size */
+}
+
+.icon-large {
+    font-size: 2.5rem !important; /* Larger icons for visibility */
+}
+
+.google-form-embed-wrapper {
+    background: #1a1a1a; /* Same background as project cards */
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); /* Neon glow for the form wrapper */
+    border: 1px solid #333;
+    max-width: 800px; /* Adjust max-width as needed */
+    /* Adjusted top margin for Google Form wrapper */
+    margin: 3rem auto;
+}
+
+.google-form-embed-wrapper .form-heading {
+    font-size: 1.8rem;
+    color: #00ffff;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.google-form-embed-wrapper .form-instructions {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.google-form-embed-wrapper iframe {
+    width: 100%;
+    min-height: 700px; /* Adjust height as needed for your form */
+    border-radius: 8px;
+    overflow: hidden; /* To ensure rounded corners of iframe are visible */
+}
+
+
+footer {
+    text-align: center;
+    /* Adjusted padding for footer */
+    padding: 3rem 0;
+    color: #ccc;
+    font-size: .9rem;
+    border-top: 1px solid #222; /* Subtle separator */
+    /* Adjusted top margin for footer */
+    margin-top: 3rem;
+}
